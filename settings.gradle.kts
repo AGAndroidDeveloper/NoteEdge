@@ -1,4 +1,4 @@
-rootProject.name = "NoteEdge"
+include(":core:designsystem")
 
 pluginManagement {
     repositories {
@@ -15,6 +15,10 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
+    repositoriesMode.set(
+        RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    )
+
     repositories {
         google {
             mavenContent {
@@ -27,5 +31,10 @@ dependencyResolutionManagement {
     }
 }
 
+rootProject.name = "NoteEdge"
+
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
 include(":androidApp")
 include(":shared")
+include(":core:designsystem")
