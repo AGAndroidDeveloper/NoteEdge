@@ -1,48 +1,163 @@
+
 package com.noteedge.app
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import noteedge.shared.generated.resources.Res
-import noteedge.shared.generated.resources.compose_multiplatform
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.noteedge.core.designsystem.theme.NoteEdgeTheme
+import com.noteedge.core.designsystem.theme.ThemeMode
 
 @Composable
-@Preview
 fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    var themeMode by remember {
+        mutableStateOf(ThemeMode.SYSTEM)
+    }
+
+    NoteEdgeTheme(themeMode = themeMode) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = NoteEdgeTheme.colors.background
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .safeDrawingPadding()
+                    .verticalScroll(rememberScrollState())
+                    .padding(NoteEdgeTheme.spacing.screenPadding),
+                verticalArrangement = Arrangement.spacedBy(
+                    NoteEdgeTheme.spacing.large
+                )
+            ) {
+
+                Text(
+                    text = "NoteEdge",
+                    style = NoteEdgeTheme.typography.headlineLarge,
+                    color = NoteEdgeTheme.extendedColors.brandPrimary
+                )
+
+                Text(
+                    text = "Capture your thoughts.",
+                    style = NoteEdgeTheme.typography.bodyLarge
+                )
+
+                Text(
+                    text = "Design System Preview",
+                    style = NoteEdgeTheme.typography.titleLarge
+                )
+
+                HorizontalDivider(
+                    color = NoteEdgeTheme.extendedColors.divider
+                )
+
+                Text(
+                    text = "Appearance",
+                    style = NoteEdgeTheme.typography.titleMedium
+                )
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+                    ThemeMode.entries.forEach { mode ->
+
+                        FilterChip(
+                            selected = themeMode == mode,
+                            onClick = {
+                                themeMode = mode
+                            },
+                            label = {
+                                Text(
+                                    text = mode.name.lowercase()
+                                        .replaceFirstChar {
+                                            it.uppercase()
+                                        }
+                                )
+                            }
+                        )
+                    }
                 }
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = NoteEdgeTheme.shapes.large
+                ) {
+                    Column(
+                        modifier = Modifier.padding(
+                            NoteEdgeTheme.spacing.large
+                        ),
+                        verticalArrangement =
+                            Arrangement.spacedBy(8.dp)
+                    ) {
+
+                        Text(
+                            text = "Typography",
+                            style = NoteEdgeTheme.typography.titleLarge
+                        )
+
+                        Text(
+                            text = "00:12:48",
+                            style = NoteEdgeTheme.typography.displayMedium
+                        )
+
+                        Text(
+                            text = "Weekly team meeting",
+                            style = NoteEdgeTheme.typography.titleMedium
+                        )
+
+                        Text(
+                            text = "Your recordings stay on your device.",
+                            style = NoteEdgeTheme.typography.bodyMedium
+                        )
+
+                        Text(
+                            text = "12 minutes ago",
+                            style = NoteEdgeTheme.typography.labelSmall
+                        )
+                    }
+                }
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .background(
+                            brush = NoteEdgeTheme.gradients.primary,
+                            shape = NoteEdgeTheme.shapes.large
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Start Recording",
+                        color = Color.White,
+                        style = NoteEdgeTheme.typography.labelLarge
+                    )
+                }
+
+                Text(
+                    text = "Recording in progress",
+                    color = NoteEdgeTheme.extendedColors.recording
+                )
+
+                Text(
+                    text = "Recording paused",
+                    color = NoteEdgeTheme.extendedColors.paused
+                )
+
+                Text(
+                    text = "Transcription completed",
+                    color = NoteEdgeTheme.extendedColors.success
+                )
+
+                Text(
+                    text = "Downloading AI model",
+                    color = NoteEdgeTheme.extendedColors.info
+                )
             }
         }
     }
