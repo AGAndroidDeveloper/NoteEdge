@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="350" viewBox="0 0 1120 350">
+<title>NoteEdge — Offline voice notes for Android and iOS</title>
+<defs>
+<radialGradient id="bg" cx=".76" cy=".42" r=".75"><stop stop-color="#352781"/><stop offset=".46" stop-color="#191739"/><stop offset="1" stop-color="#0b0c18"/></radialGradient>
+<linearGradient id="ink"><stop stop-color="#b1a2ff"/><stop offset="1" stop-color="#70c4ff"/></linearGradient>
+</defs>
+<rect width="1120" height="350" rx="26" fill="url(#bg)"/>
+<g transform="translate(855 175)" fill="none" stroke-linecap="round">
+<g stroke="#8887ff" stroke-opacity=".15"><circle r="72"/><circle r="160"/><circle r="199"/><circle r="240"/></g>
+<g stroke-width="4"><path transform="rotate(0.00)" d="M0 -83v-56.0" stroke="hsl(253,100%,74%)"/>
+<path transform="rotate(3.10)" d="M0 -83v-52.3" stroke="hsl(253,100%,74%)"/>
+<path transform="rotate(6.21)" d="M0 -83v-46.2" stroke="hsl(253,100%,75%)"/>
+<path transform="rotate(9.31)" d="M0 -83v-29.8" stroke="hsl(253,100%,75%)"/>
+<path transform="rotate(12.41)" d="M0 -83v-41.0" stroke="hsl(252,100%,76%)"/>
+<path transform="rotate(15.52)" d="M0 -83v-37.7" stroke="hsl(252,100%,76%)"/>
+<path transform="rotate(18.62)" d="M0 -83v-13.4" stroke="hsl(252,100%,76%)"/>
+<path transform="rotate(21.72)" d="M0 -83v-18.3" stroke="hsl(251,100%,77%)"/>
+<path transform="rotate(24.83)" d="M0 -83v-27.2" stroke="hsl(251,100%,77%)"/>
+<path transform="rotate(27.93)" d="M0 -83v-25.0" stroke="hsl(250,100%,77%)"/>
+<path transform="rotate(31.03)" d="M0 -83v-19.8" stroke="hsl(250,100%,78%)"/>
+<path transform="rotate(34.14)" d="M0 -83v-28.4" stroke="hsl(249,100%,78%)"/>
+<path transform="rotate(37.24)" d="M0 -83v-19.9" stroke="hsl(248,100%,78%)"/>
+<path transform="rotate(40.34)" d="M0 -83v-41.6" stroke="hsl(248,100%,79%)"/>
+<path transform="rotate(43.45)" d="M0 -83v-54.9" stroke="hsl(247,100%,79%)"/>
+<path transform="rotate(46.55)" d="M0 -83v-38.2" stroke="hsl(246,100%,79%)"/>
+<path transform="rotate(49.66)" d="M0 -83v-45.3" stroke="hsl(245,100%,79%)"/>
+<path transform="rotate(52.76)" d="M0 -83v-61.7" stroke="hsl(244,100%,80%)"/>
+<path transform="rotate(55.86)" d="M0 -83v-52.4" stroke="hsl(243,100%,80%)"/>
+<path transform="rotate(58.97)" d="M0 -83v-37.8" stroke="hsl(242,100%,80%)"/>
+<path transform="rotate(62.07)" d="M0 -83v-42.8" stroke="hsl(241,100%,80%)"/>
+<path transform="rotate(65.17)" d="M0 -83v-21.2" stroke="hsl(240,100%,80%)"/>
+<path transform="rotate(68.28)" d="M0 -83v-29.7" stroke="hsl(239,100%,81%)"/>
+<path transform="rotate(71.38)" d="M0 -83v-35.5" stroke="hsl(237,100%,81%)"/>
+<path transform="rotate(74.48)" d="M0 -83v-11.7" stroke="hsl(236,100%,81%)"/>
+<path transform="rotate(77.59)" d="M0 -83v-12.7" stroke="hsl(235,100%,81%)"/>
+<path transform="rotate(80.69)" d="M0 -83v-33.7" stroke="hsl(234,100%,81%)"/>
+<path transform="rotate(83.79)" d="M0 -83v-26.7" stroke="hsl(232,100%,81%)"/>
+<path transform="rotate(86.90)" d="M0 -83v-18.7" stroke="hsl(231,100%,81%)"/>
+<path transform="rotate(90.00)" d="M0 -83v-39.0" stroke="hsl(230,100%,81%)"/>
+<path transform="rotate(93.10)" d="M0 -83v-30.8" stroke="hsl(229,100%,81%)"/>
+<path transform="rotate(96.21)" d="M0 -83v-48.8" stroke="hsl(228,100%,81%)"/>
+<path transform="rotate(99.31)" d="M0 -83v-62.3" stroke="hsl(226,100%,81%)"/>
+<path transform="rotate(102.41)" d="M0 -83v-43.7" stroke="hsl(225,100%,81%)"/>
+<path transform="rotate(105.52)" d="M0 -83v-41.4" stroke="hsl(224,100%,81%)"/>
+<path transform="rotate(108.62)" d="M0 -83v-59.9" stroke="hsl(223,100%,81%)"/>
+<path transform="rotate(111.72)" d="M0 -83v-44.9" stroke="hsl(221,100%,81%)"/>
+<path transform="rotate(114.83)" d="M0 -83v-24.8" stroke="hsl(220,100%,80%)"/>
+<path transform="rotate(117.93)" d="M0 -83v-34.0" stroke="hsl(219,100%,80%)"/>
+<path transform="rotate(121.03)" d="M0 -83v-18.2" stroke="hsl(218,100%,80%)"/>
+<path transform="rotate(124.14)" d="M0 -83v-25.3" stroke="hsl(217,100%,80%)"/>
+<path transform="rotate(127.24)" d="M0 -83v-31.0" stroke="hsl(216,100%,80%)"/>
+<path transform="rotate(130.34)" d="M0 -83v-14.8" stroke="hsl(215,100%,79%)"/>
+<path transform="rotate(133.45)" d="M0 -83v-11.9" stroke="hsl(214,100%,79%)"/>
+<path transform="rotate(136.55)" d="M0 -83v-36.7" stroke="hsl(213,100%,79%)"/>
+<path transform="rotate(139.66)" d="M0 -83v-34.5" stroke="hsl(212,100%,79%)"/>
+<path transform="rotate(142.76)" d="M0 -83v-25.2" stroke="hsl(212,100%,78%)"/>
+<path transform="rotate(145.86)" d="M0 -83v-45.2" stroke="hsl(211,100%,78%)"/>
+<path transform="rotate(148.97)" d="M0 -83v-45.2" stroke="hsl(210,100%,78%)"/>
+<path transform="rotate(152.07)" d="M0 -83v-55.0" stroke="hsl(210,100%,77%)"/>
+<path transform="rotate(155.17)" d="M0 -83v-58.1" stroke="hsl(209,100%,77%)"/>
+<path transform="rotate(158.28)" d="M0 -83v-46.2" stroke="hsl(209,100%,77%)"/>
+<path transform="rotate(161.38)" d="M0 -83v-34.3" stroke="hsl(208,100%,76%)"/>
+<path transform="rotate(164.48)" d="M0 -83v-48.1" stroke="hsl(208,100%,76%)"/>
+<path transform="rotate(167.59)" d="M0 -83v-39.2" stroke="hsl(208,100%,76%)"/>
+<path transform="rotate(170.69)" d="M0 -83v-16.1" stroke="hsl(207,100%,75%)"/>
+<path transform="rotate(173.79)" d="M0 -83v-22.9" stroke="hsl(207,100%,75%)"/>
+<path transform="rotate(176.90)" d="M0 -83v-23.1" stroke="hsl(207,100%,74%)"/>
+<path transform="rotate(180.00)" d="M0 -83v-25.0" stroke="hsl(207,100%,74%)"/>
+<path transform="rotate(183.10)" d="M0 -83v-23.1" stroke="hsl(207,100%,74%)"/>
+<path transform="rotate(186.21)" d="M0 -83v-22.9" stroke="hsl(207,100%,73%)"/>
+<path transform="rotate(189.31)" d="M0 -83v-16.1" stroke="hsl(207,100%,73%)"/>
+<path transform="rotate(192.41)" d="M0 -83v-39.2" stroke="hsl(208,100%,72%)"/>
+<path transform="rotate(195.52)" d="M0 -83v-48.1" stroke="hsl(208,100%,72%)"/>
+<path transform="rotate(198.62)" d="M0 -83v-34.3" stroke="hsl(208,100%,72%)"/>
+<path transform="rotate(201.72)" d="M0 -83v-46.2" stroke="hsl(209,100%,71%)"/>
+<path transform="rotate(204.83)" d="M0 -83v-58.1" stroke="hsl(209,100%,71%)"/>
+<path transform="rotate(207.93)" d="M0 -83v-55.0" stroke="hsl(210,100%,71%)"/>
+<path transform="rotate(211.03)" d="M0 -83v-45.2" stroke="hsl(210,100%,70%)"/>
+<path transform="rotate(214.14)" d="M0 -83v-45.2" stroke="hsl(211,100%,70%)"/>
+<path transform="rotate(217.24)" d="M0 -83v-25.2" stroke="hsl(212,100%,70%)"/>
+<path transform="rotate(220.34)" d="M0 -83v-34.5" stroke="hsl(212,100%,69%)"/>
+<path transform="rotate(223.45)" d="M0 -83v-36.7" stroke="hsl(213,100%,69%)"/>
+<path transform="rotate(226.55)" d="M0 -83v-11.9" stroke="hsl(214,100%,69%)"/>
+<path transform="rotate(229.66)" d="M0 -83v-14.8" stroke="hsl(215,100%,69%)"/>
+<path transform="rotate(232.76)" d="M0 -83v-31.0" stroke="hsl(216,100%,68%)"/>
+<path transform="rotate(235.86)" d="M0 -83v-25.3" stroke="hsl(217,100%,68%)"/>
+<path transform="rotate(238.97)" d="M0 -83v-18.2" stroke="hsl(218,100%,68%)"/>
+<path transform="rotate(242.07)" d="M0 -83v-34.0" stroke="hsl(219,100%,68%)"/>
+<path transform="rotate(245.17)" d="M0 -83v-24.8" stroke="hsl(220,100%,68%)"/>
+<path transform="rotate(248.28)" d="M0 -83v-44.9" stroke="hsl(221,100%,67%)"/>
+<path transform="rotate(251.38)" d="M0 -83v-59.9" stroke="hsl(223,100%,67%)"/>
+<path transform="rotate(254.48)" d="M0 -83v-41.4" stroke="hsl(224,100%,67%)"/>
+<path transform="rotate(257.59)" d="M0 -83v-43.7" stroke="hsl(225,100%,67%)"/>
+<path transform="rotate(260.69)" d="M0 -83v-62.3" stroke="hsl(226,100%,67%)"/>
+<path transform="rotate(263.79)" d="M0 -83v-48.8" stroke="hsl(228,100%,67%)"/>
+<path transform="rotate(266.90)" d="M0 -83v-30.8" stroke="hsl(229,100%,67%)"/>
+<path transform="rotate(270.00)" d="M0 -83v-39.0" stroke="hsl(230,100%,67%)"/>
+<path transform="rotate(273.10)" d="M0 -83v-18.7" stroke="hsl(231,100%,67%)"/>
+<path transform="rotate(276.21)" d="M0 -83v-26.7" stroke="hsl(232,100%,67%)"/>
+<path transform="rotate(279.31)" d="M0 -83v-33.7" stroke="hsl(234,100%,67%)"/>
+<path transform="rotate(282.41)" d="M0 -83v-12.7" stroke="hsl(235,100%,67%)"/>
+<path transform="rotate(285.52)" d="M0 -83v-11.7" stroke="hsl(236,100%,67%)"/>
+<path transform="rotate(288.62)" d="M0 -83v-35.5" stroke="hsl(237,100%,67%)"/>
+<path transform="rotate(291.72)" d="M0 -83v-29.7" stroke="hsl(239,100%,67%)"/>
+<path transform="rotate(294.83)" d="M0 -83v-21.2" stroke="hsl(240,100%,68%)"/>
+<path transform="rotate(297.93)" d="M0 -83v-42.8" stroke="hsl(241,100%,68%)"/>
+<path transform="rotate(301.03)" d="M0 -83v-37.8" stroke="hsl(242,100%,68%)"/>
+<path transform="rotate(304.14)" d="M0 -83v-52.4" stroke="hsl(243,100%,68%)"/>
+<path transform="rotate(307.24)" d="M0 -83v-61.7" stroke="hsl(244,100%,68%)"/>
+<path transform="rotate(310.34)" d="M0 -83v-45.3" stroke="hsl(245,100%,69%)"/>
+<path transform="rotate(313.45)" d="M0 -83v-38.2" stroke="hsl(246,100%,69%)"/>
+<path transform="rotate(316.55)" d="M0 -83v-54.9" stroke="hsl(247,100%,69%)"/>
+<path transform="rotate(319.66)" d="M0 -83v-41.6" stroke="hsl(248,100%,69%)"/>
+<path transform="rotate(322.76)" d="M0 -83v-19.9" stroke="hsl(248,100%,70%)"/>
+<path transform="rotate(325.86)" d="M0 -83v-28.4" stroke="hsl(249,100%,70%)"/>
+<path transform="rotate(328.97)" d="M0 -83v-19.8" stroke="hsl(250,100%,70%)"/>
+<path transform="rotate(332.07)" d="M0 -83v-25.0" stroke="hsl(250,100%,71%)"/>
+<path transform="rotate(335.17)" d="M0 -83v-27.2" stroke="hsl(251,100%,71%)"/>
+<path transform="rotate(338.28)" d="M0 -83v-18.3" stroke="hsl(251,100%,71%)"/>
+<path transform="rotate(341.38)" d="M0 -83v-13.4" stroke="hsl(252,100%,72%)"/>
+<path transform="rotate(344.48)" d="M0 -83v-37.7" stroke="hsl(252,100%,72%)"/>
+<path transform="rotate(347.59)" d="M0 -83v-41.0" stroke="hsl(252,100%,72%)"/>
+<path transform="rotate(350.69)" d="M0 -83v-29.8" stroke="hsl(253,100%,73%)"/>
+<path transform="rotate(353.79)" d="M0 -83v-46.2" stroke="hsl(253,100%,73%)"/>
+<path transform="rotate(356.90)" d="M0 -83v-52.3" stroke="hsl(253,100%,74%)"/></g>
+<g stroke="white" stroke-width="6"><rect x="-15" y="-37" width="30" height="49" rx="15"/><path d="M-28 -4v4a28 28 0 0 0 56 0v-4M0 28v12m-13 0h26"/></g>
+</g>
+<g font-family="Arial,Helvetica,sans-serif">
+<circle cx="80" cy="79" r="5" fill="#66ecc7"/>
+<text x="97" y="84" fill="#c4c6e7" font-size="15" letter-spacing="3">IN DEVELOPMENT</text>
+<text x="68" y="195" font-size="100" letter-spacing="-5" font-weight="700" fill="white">Note<tspan fill="url(#ink)">Edge</tspan></text>
+<text x="75" y="251" font-size="29" fill="#e6e5fe">Offline voice notes for Android and iOS</text>
+</g></svg>

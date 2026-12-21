@@ -1,31 +1,120 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+![NoteEdge — Offline voice notes for Android and iOS, in development](docs/readme/cover.svg)
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+<p align="center">
+  <strong>Kotlin Multiplatform</strong> &nbsp; · &nbsp; <strong>Compose Multiplatform</strong> &nbsp; · &nbsp; <strong>On-device speech recognition</strong>
+</p>
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+<p align="center">
+  <a href="#design-preview">Design preview</a> &nbsp;·&nbsp;
+  <a href="#run-locally">Run locally</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#roadmap">Roadmap</a>
+</p>
 
-### Running the apps
+# NoteEdge
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+Remember a decision from a meeting but can't find it in a 45-minute recording? NoteEdge is being built so you can search for a phrase, tap its timestamp, and hear the original conversation. The goal is to keep the recording and transcription on your device, even in airplane mode.
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+> [!NOTE]
+> **Current build** · The shared theme demo runs on Android and iPhone. The project is at the system bar and dependency injection stage. Recording, transcription, and search are planned features.
 
-### Running tests
+## Design preview
 
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
+These are design mockups. The gallery follows your light or dark appearance.
 
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/Home-Dark.webp">
+    <img src="docs/readme/Home-Light.webp" alt="Home with recording and import actions" width="23%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/Recording-Dark.webp">
+    <img src="docs/readme/Recording-Light.webp" alt="Recording timer and waveform" width="23%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/Editor-Dark.webp">
+    <img src="docs/readme/Editor-Light.webp" alt="Transcript with timestamps and audio playback" width="23%">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/Library-Dark.webp">
+    <img src="docs/readme/Library-Light.webp" alt="Library with search and folders" width="23%">
+  </picture>
+</p>
+
+| Home | Recording | Editor | Library |
+| --- | --- | --- | --- |
+| Start a note or import audio. | Pause and resume a recording. | Review a transcript alongside the audio. | Find notes by text or folder. |
+
+## Run locally
+
+Use **JDK 21**, Android Studio, and the included Gradle wrapper. The Android build targets API 37, compiles against SDK 37.1, and supports devices running API 24 or later. The current demo needs no API key or speech model.
+
+```bash
+git clone https://github.com/AGAndroidDeveloper/NoteEdge.git
+cd NoteEdge
+```
+
+### Android
+
+Open the project root in Android Studio, let Gradle sync, and run the `androidApp` configuration on a device or emulator. To build the debug APK from the terminal, run
+
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+### iOS
+
+On a Mac with Xcode, open the iOS project from the repository root.
+
+```bash
+open iosApp/iosApp.xcodeproj
+```
+
+Select the `iosApp` scheme and an Apple silicon simulator or a connected iPhone. For a physical device, choose your signing team in **Signing & Capabilities**. Press **⌘R** to run.
+
+### Check the shared UI
+
+Switch between **Light**, **Dark**, and **System** on the theme demo. With System selected, change the device appearance and confirm the screen follows it. On Android, check that the status bar icons remain readable in both modes.
+
+## Architecture
+
+The Android activity and the iOS view controller host the same Compose entry point, `App()`. Shared UI code consumes a dedicated design system. Platform-specific code lives in the corresponding Kotlin source set.
+
+| Location | Responsibility |
+| --- | --- |
+| `androidApp/` | Android application, activity, manifest, and launcher resources |
+| `iosApp/` | SwiftUI entry point, Xcode project, and iOS configuration |
+| `shared/src/commonMain/` | Shared Compose entry point and application logic |
+| `shared/src/androidMain/` and `shared/src/iosMain/` | Platform integrations and the iOS Compose host |
+| `core/designsystem/` | Material 3 color schemes, Inter typography, shapes, spacing, and gradients |
+
+### Planned transcription flow
+
+```mermaid
+flowchart TD
+    A[Record audio] --> C[Prepare audio samples]
+    B[Import a file] --> C
+    C --> D[Run whisper.cpp on device]
+    D --> E[Timestamped transcript]
+    E --> F[Edit and save locally]
+    E --> G[Jump to matching audio]
+```
+
+The first [whisper.cpp](https://github.com/ggml-org/whisper.cpp) experiment will use a short, prerecorded clip on a physical device. With the model already stored locally, the test will run in airplane mode. Measuring transcription time, peak memory, and transcript quality will help determine which model to offer first.
+
+## Roadmap
+
+- [x] Launch the shared Compose UI on Android and iPhone.
+- [x] Build the light and dark themes with shared typography and spacing.
+- [ ] Verify Android system bars and Koin startup on both platforms.
+- [ ] Save theme preferences with DataStore across restarts.
+- [ ] Add type-safe navigation, MVI state handling, and Room Multiplatform storage.
+- [ ] Validate offline transcription on a real device with a sample clip.
+- [ ] Connect the recorder and add local model management.
+- [ ] Build the recording, editing, and library screens around the tested workflow.
 
 ---
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+<p align="center">
+  Built by <a href="https://github.com/AGAndroidDeveloper"><strong>Ankit Gupta</strong></a>
+</p>
