@@ -13,11 +13,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.noteedge.core.designsystem.theme.NoteEdgeTheme
 import com.noteedge.core.designsystem.theme.ThemeMode
+import com.noteedge.app.di.AppInfo
+import org.koin.compose.koinInject
+import androidx.compose.ui.platform.LocalInspectionMode
 
 @Composable
 fun App() {
     var themeMode by remember {
         mutableStateOf(ThemeMode.SYSTEM)
+    }
+
+    val appInfo = if (LocalInspectionMode.current) {
+        AppInfo()
+    } else {
+        koinInject<AppInfo>()
     }
 
     NoteEdgeTheme(themeMode = themeMode) {
@@ -35,6 +44,12 @@ fun App() {
                     NoteEdgeTheme.spacing.large
                 )
             ) {
+
+                Text(
+                    text = "${appInfo.appName} • Koin initialized",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
 
                 Text(
                     text = "NoteEdge",

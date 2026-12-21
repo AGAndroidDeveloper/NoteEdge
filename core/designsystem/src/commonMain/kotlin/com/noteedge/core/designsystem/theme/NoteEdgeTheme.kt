@@ -104,6 +104,8 @@ fun NoteEdgeTheme(
         ThemeMode.DARK -> true
     }
 
+    SystemBars(isDarkTheme = isDarkTheme)
+
     val colorScheme = if (isDarkTheme) {
         DarkColorScheme
     } else {
