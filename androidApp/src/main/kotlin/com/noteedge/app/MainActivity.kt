@@ -9,6 +9,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import android.content.pm.ApplicationInfo
 import android.util.Log
 import com.noteedge.app.whisper.WhisperNative
+import android.os.SystemClock
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.io.File
+import com.noteedge.app.whisper.AudioUtils
 
 class MainActivity : ComponentActivity() {
 
@@ -29,36 +35,89 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun testWhisperNative() {
-        try {
-            val systemInfo = WhisperNative.getSystemInfo()
 
-            Log.d(
-                "NoteEdgeWhisper",
-                "================================"
-            )
+        lifecycleScope.launch(Dispatchers.IO) {
 
-            Log.d(
-                "NoteEdgeWhisper",
-                "Whisper native library loaded"
-            )
+            try {
 
-            Log.d(
-                "NoteEdgeWhisper",
-                systemInfo
-            )
+                val tag = "NoteEdgeWhisper"
 
-            Log.d(
-                "NoteEdgeWhisper",
-                "================================"
-            )
+                val modelFile = File(
+                    filesDir,
+                    "models/ggml-tiny.en.bin"
+                )
 
-        } catch (error: LinkageError) {
+                if (!modelFile.isFile) {
 
-            Log.e(
-                "NoteEdgeWhisper",
-                "Whisper native integration failed",
-                error
-            )
+                    Log.e(tag, "Model file not found")
+
+                    return@launch
+                }
+
+                Log.d(tag, "========== START ==========")
+
+                val audioData = AudioUtils.loadPcmFromAssets(
+                    context = applicationContext,
+                    fileName = "audio/jfk.pcm"
+                )
+
+                val duration =
+                    AudioUtils.getDurationSeconds(audioData)
+
+                Log.d(tag, "Audio samples: ${audioData.size}")
+
+                Log.d(tag, "Audio duration: $duration seconds")
+
+                val startTime = SystemClock.elapsedRealtime()
+
+                val result = WhisperNative.transcribe(
+                    modelPath = modelFile.absolutePath,
+                    audioData = audioData
+                )
+
+                val totalTime =
+                    SystemClock.elapsedRealtime() - startTime
+
+                val transcript = result
+                    ?.decodeToString()
+                    ?.trim()
+
+                if (transcript.isNullOrBlank()) {
+
+                    Log.e(tag, "No transcription result")
+
+                    return@launch
+                }
+
+                val realTimeFactor =
+                    totalTime / (duration * 1000.0)
+
+                Log.d(tag, "TRANSCRIPTION SUCCESSFUL")
+
+                Log.d(tag, "Transcript: $transcript")
+
+                Log.d(tag, "Total processing: $totalTime ms")
+
+                Log.d(tag, "Real-time factor: $realTimeFactor")
+
+                Log.d(tag, "=========== END ===========")
+
+            } catch (e: Exception) {
+
+                Log.e(
+                    "NoteEdgeWhisper",
+                    "Transcription exception",
+                    e
+                )
+
+            } catch (e: LinkageError) {
+
+                Log.e(
+                    "NoteEdgeWhisper",
+                    "JNI linking failed",
+                    e
+                )
+            }
         }
     }
 }

@@ -7,4 +7,13 @@ object WhisperNative {
     }
 
     external fun getSystemInfo(): String
+
+    external fun testModelLoading(
+        modelPath: String
+    ): Boolean
+
+    external fun transcribe(
+        modelPath: String,
+        audioData: FloatArray
+    ): ByteArray?
 }
