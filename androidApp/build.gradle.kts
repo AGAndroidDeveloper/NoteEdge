@@ -22,9 +22,16 @@ dependencies {
 
 android {
     namespace = "com.noteedge.app"
+
+    // Native Development Kit
+    ndkVersion = libs.versions.ndk.get()
+
     compileSdk {
-        version = release(libs.versions.android.compileSdk.get().toInt()) {
-            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        version = release(
+            libs.versions.android.compileSdk.get().toInt()
+        ) {
+            minorApiLevel =
+                libs.versions.android.compileSdkMinor.get().toInt()
         }
     }
 
@@ -32,27 +39,48 @@ android {
         applicationId = "com.noteedge.app"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
+
         versionCode = 1
         versionName = "1.0"
+
+        // Native CPU architecture
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
+
+    // Whisper.cpp native build configuration
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = libs.versions.cmake.get()
+        }
+    }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+
             proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
+                getDefaultProguardFile(
+                    "proguard-android-optimize.txt"
+                ),
                 "proguard-rules.pro"
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
     }
